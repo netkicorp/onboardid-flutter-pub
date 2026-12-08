@@ -1,3 +1,11 @@
+## 13.2.0
+
+* Consumes native NetkiSDK 13.2.0 on both platforms
+* The SDK can record where a verification took place when location is enabled for the business; it asks once at the start, and declining never interrupts the flow. A value supplied through `setLocation` is used instead and nothing is asked
+* `ErrorType.CAMERA_PERMISSION_DENIED` reports a refused camera, which previously arrived as a null error type
+* iOS resolves NetkiSDK from the `onboardid-pod` artifact repository by tag; the host `Podfile` needs `pod 'NetkiSDK', :git => 'https://github.com/netkicorp/onboardid-pod.git', :tag => '13.2.0'` inside its `Runner` target
+* Android hosts inherit `ACCESS_COARSE_LOCATION` and `ACCESS_FINE_LOCATION` through manifest merge; both can be removed with `tools:node="remove"`
+
 ## 13.1.0
 
 * Consumes native NetkiSDK 13.1.0 on both platforms
